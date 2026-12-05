@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BUSINESS AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#08111f;color:white}
+header{padding:22px;background:#101e32;text-align:center}
+h1{color:#39d5ff}
+main{max-width:800px;margin:auto;padding:25px}
+.card{background:#14243a;padding:22px;border-radius:15px;margin:18px 0}
+button{background:#16b9e8;color:#07111d;border:0;padding:13px 20px;border-radius:9px;font-weight:bold}
+input{width:100%;padding:14px;border-radius:8px;border:0;margin:12px 0}
+#answer{white-space:pre-wrap;line-height:1.6}
+</style>
+</head>
+<body>
+<header>
+<h1>BUSINESS AI</h1>
+<p>Votre intelligence artificielle au service du commerce.</p>
+</header>
+<main>
+<div class="card">
+<h2>Bienvenue sur BUSINESS AI</h2>
+<p>Une plateforme intelligente pour accompagner les entrepreneurs et les entreprises.</p>
+</div>
+<div class="card">
+<h2>BUSINESS AI SALES</h2>
+<p>Votre assistant commercial de démonstration.</p>
+<input id="question" placeholder="Exemple : Comment vendre davantage ?">
+<button onclick="askAI()">Envoyer</button>
+<p id="answer"></p>
+</div>
+<div class="card">
+<h2>Nos services</h2>
+<p>• Assistants commerciaux personnalisés</p>
+<p>• Automatisation du service client</p>
+<p>• Solutions IA pour entreprises</p>
+</div>
+</main>
+<script>
+function askAI(){
+const q=document.getElementById("question").value.trim();
+const a=document.getElementById("answer");
+if(!q){a.textContent="Écrivez votre question.";return;}
+a.textContent="BUSINESS AI SALES : Merci pour votre question ! Pour mieux vous accompagner, précisez votre produit, votre clientèle et votre objectif commercial. Cet assistant est actuellement en mode démonstration.";
+}
+</script>
+</body>
+</html>

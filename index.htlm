@@ -1,52 +1,160 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BUSINESS AI</title>
+<title>BUSINESS AI - Votre entreprise intelligente</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#08111f;color:white}
-header{padding:22px;background:#101e32;text-align:center}
-h1{color:#39d5ff}
-main{max-width:800px;margin:auto;padding:25px}
-.card{background:#14243a;padding:22px;border-radius:15px;margin:18px 0}
-button{background:#16b9e8;color:#07111d;border:0;padding:13px 20px;border-radius:9px;font-weight:bold}
-input{width:100%;padding:14px;border-radius:8px;border:0;margin:12px 0}
-#answer{white-space:pre-wrap;line-height:1.6}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#07111f;color:white}
+header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #26364a}
+.logo{font-size:24px;font-weight:bold;color:#42d6ff}
+.logo span{color:white}
+nav a{color:#d4e1ef;text-decoration:none;margin-left:20px;font-size:14px}
+.hero{text-align:center;padding:75px 20px 55px;background:linear-gradient(135deg,#102c49,#07111f)}
+.tag{color:#42d6ff;font-size:13px;letter-spacing:2px}
+h1{font-size:clamp(35px,7vw,60px);margin:20px 0}
+h1 span{color:#42d6ff}
+.hero p{color:#b8c8d9;line-height:1.7;max-width:650px;margin:auto}
+.actions{margin-top:28px}
+.btn{display:inline-block;padding:14px 23px;border-radius:8px;background:#28b9ed;color:#06111e;text-decoration:none;font-weight:bold;border:none;cursor:pointer}
+section{padding:55px 7%}
+.section-title{text-align:center;font-size:30px;margin-bottom:12px}
+.subtitle{text-align:center;color:#9eb1c5;margin-bottom:35px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card{background:#101f32;border:1px solid #263d55;border-radius:13px;padding:25px}
+.card .emoji{font-size:30px}
+.card h3{margin:16px 0 10px}
+.card p{color:#aebed0;line-height:1.6;font-size:14px}
+.card button{margin-top:18px}
+#chat{background:#0c1a2b;border-radius:14px;border:1px solid #29435d;padding:22px;max-width:750px;margin:auto}
+#messages{height:260px;overflow-y:auto;background:#07111f;padding:15px;border-radius:9px;margin:15px 0}
+.message{padding:11px;margin:8px 0;border-radius:8px;background:#172b42;line-height:1.5;overflow-wrap:anywhere}
+.user{background:#123d58;text-align:right}
+.chat-controls{display:flex;gap:8px}
+input{flex:1;min-width:0;padding:14px;border-radius:8px;border:1px solid #36516d;background:#07111f;color:white}
+footer{text-align:center;padding:30px;color:#8194a9;border-top:1px solid #26364a}
+@media(max-width:600px){header{flex-direction:column;gap:15px}nav a{margin:0 7px}.chat-controls{flex-direction:column}}
 </style>
 </head>
 <body>
+
 <header>
-<h1>BUSINESS AI</h1>
-<p>Votre intelligence artificielle au service du commerce.</p>
+<div class="logo">BUSINESS <span>AI</span></div>
+<nav>
+<a href="#accueil">Accueil</a>
+<a href="#assistants">Assistants</a>
+<a href="#contact">Contact</a>
+</nav>
 </header>
-<main>
+
+<div class="hero" id="accueil">
+<div class="tag">L'INTELLIGENCE ARTIFICIELLE AU SERVICE DES ENTREPRISES</div>
+<h1>Développez votre entreprise avec <span>BUSINESS AI</span></h1>
+<p>Une plateforme intelligente qui accompagne les entreprises, automatise les échanges avec les clients et facilite le travail quotidien.</p>
+<div class="actions">
+<a href="#assistants" class="btn">Découvrir nos assistants</a>
+</div>
+</div>
+
+<section id="assistants">
+<h2 class="section-title">Nos assistants intelligents</h2>
+<p class="subtitle">Des assistants spécialisés pour chaque besoin professionnel.</p>
+<div class="cards">
 <div class="card">
-<h2>Bienvenue sur BUSINESS AI</h2>
-<p>Une plateforme intelligente pour accompagner les entrepreneurs et les entreprises.</p>
+<div class="emoji">🤖</div>
+<h3>Assistant central</h3>
+<p>Votre assistant général pour répondre aux questions et vous orienter.</p>
+<button class="btn" onclick="choose('central')">Utiliser</button>
 </div>
 <div class="card">
-<h2>BUSINESS AI SALES</h2>
-<p>Votre assistant commercial de démonstration.</p>
-<input id="question" placeholder="Exemple : Comment vendre davantage ?">
-<button onclick="askAI()">Envoyer</button>
-<p id="answer"></p>
+<div class="emoji">🛒</div>
+<h3>Assistant commercial</h3>
+<p>Accueille les clients, présente les produits et aide à préparer les ventes.</p>
+<button class="btn" onclick="choose('commercial')">Utiliser</button>
 </div>
 <div class="card">
-<h2>Nos services</h2>
-<p>• Assistants commerciaux personnalisés</p>
-<p>• Automatisation du service client</p>
-<p>• Solutions IA pour entreprises</p>
+<div class="emoji">📊</div>
+<h3>Assistant gestion</h3>
+<p>Vous aide à organiser les tâches et les activités de votre entreprise.</p>
+<button class="btn" onclick="choose('gestion')">Utiliser</button>
 </div>
-</main>
+<div class="card">
+<div class="emoji">📢</div>
+<h3>Assistant marketing</h3>
+<p>Vous aide à préparer des idées de communication et de promotion.</p>
+<button class="btn" onclick="choose('marketing')">Utiliser</button>
+</div>
+</div>
+</section>
+
+<section id="contact">
+<h2 class="section-title">Discutez avec BUSINESS AI</h2>
+<p class="subtitle">Posez votre question à notre assistant de démonstration.</p>
+<div id="chat">
+<strong id="assistantName">Assistant central</strong>
+<div id="messages">
+<div class="message">Bonjour ! Bienvenue sur BUSINESS AI. Comment puis-je vous aider aujourd'hui ?</div>
+</div>
+<div class="chat-controls">
+<input id="question" type="text" placeholder="Écrivez votre message...">
+<button class="btn" onclick="sendMessage()">Envoyer</button>
+</div>
+</div>
+</section>
+
+<footer>
+<p>© 2026 BUSINESS AI — Votre partenaire intelligent pour l'entreprise.</p>
+</footer>
+
 <script>
-function askAI(){
-const q=document.getElementById("question").value.trim();
-const a=document.getElementById("answer");
-if(!q){a.textContent="Écrivez votre question.";return;}
-a.textContent="BUSINESS AI SALES : Merci pour votre question ! Pour mieux vous accompagner, précisez votre produit, votre clientèle et votre objectif commercial. Cet assistant est actuellement en mode démonstration.";
+let mode="central";
+
+function choose(type){
+mode=type;
+const names={
+central:"Assistant central",
+commercial:"Assistant commercial",
+gestion:"Assistant gestion",
+marketing:"Assistant marketing"
+};
+document.getElementById("assistantName").textContent=names[type];
+document.getElementById("messages").innerHTML=
+'<div class="message">Bonjour ! Vous utilisez maintenant '+names[type]+'. Comment puis-je vous aider ?</div>';
+document.getElementById("contact").scrollIntoView({behavior:"smooth"});
 }
+
+function sendMessage(){
+const input=document.getElementById("question");
+const message=input.value.trim();
+if(!message)return;
+
+const box=document.getElementById("messages");
+const user=document.createElement("div");
+user.className="message user";
+user.textContent=message;
+box.appendChild(user);
+
+const reply=document.createElement("div");
+reply.className="message";
+
+const responses={
+central:"Je suis votre assistant central BUSINESS AI. Je peux vous aider à réfléchir à vos besoins professionnels. Précisez votre demande.",
+commercial:"Bienvenue ! Je suis votre assistant commercial de démonstration. Indiquez le produit ou le service que vous souhaitez présenter à vos clients.",
+gestion:"Je peux vous aider à organiser votre entreprise, vos tâches et vos priorités. Quel est votre besoin ?",
+marketing:"Je peux vous aider à préparer une campagne marketing, une publicité ou une publication. Quel produit souhaitez-vous promouvoir ?"
+};
+
+reply.textContent=responses[mode];
+box.appendChild(reply);
+input.value="";
+box.scrollTop=box.scrollHeight;
+}
+
+document.getElementById("question").addEventListener("keydown",function(e){
+if(e.key==="Enter")sendMessage();
+});
 </script>
 </body>
 </html>
